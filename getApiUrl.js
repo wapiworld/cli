@@ -2,8 +2,8 @@
 
 // Production wapiworld API — the same default and the same override
 // (`WAPIWORLD_API_URL`) that `@wapiworld/client` env/getWapiworldApiUrl.js
-// resolves, kept here as a tiny CommonJS function because `signup` is the one
-// call that must not go through the client at all: the client attaches
+// resolves, kept here as a tiny dependency-free function because `signup` is
+// the one call that must not go through the client: the client attaches
 // whatever session or WAPIWORLD_API_KEY it already holds, and signup has to be
 // made with no credential but the email and password being registered.
 //
@@ -13,6 +13,6 @@
 // a non-production stack:
 //
 //   WAPIWORLD_API_URL=http://localhost:25300 wapiworld signup --email …
-module.exports = function getApiUrl() {
+export default function getApiUrl() {
   return process.env.WAPIWORLD_API_URL || 'https://api.wapiworld.com'
 }

@@ -1,14 +1,12 @@
 /* Copyright 2013 - 2026 Waiterio LLC */
-const { inspect } = require('node:util')
-const commander = require('commander')
-const {
-  withJson,
-  printJson,
-  fail,
-} = require('@monorepool/agentfirst/output.js')
-const ensureAuth = require('./ensureAuth.js')
-const getConfig = require('./getConfig.js')
-const getMessages = require('@wapiworld/client/getMessages.js').default
+import { inspect } from 'node:util'
+
+import { fail, printJson, withJson } from '@monorepool/agentfirst/output.js'
+import getMessages from '@wapiworld/client/getMessages.js'
+import commander from 'commander'
+
+import ensureAuth from './ensureAuth.js'
+import getConfig from './getConfig.js'
 
 // Recording is opt-in per project/instance/chat, so an empty list is the
 // expected answer for most instances rather than a sign something is broken.
@@ -116,4 +114,4 @@ function messagesCommand() {
   return command
 }
 
-module.exports = messagesCommand
+export default messagesCommand

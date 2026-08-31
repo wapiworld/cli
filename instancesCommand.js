@@ -1,13 +1,11 @@
 /* Copyright 2013 - 2026 Waiterio LLC */
-const { inspect } = require('node:util')
-const commander = require('commander')
-const {
-  withJson,
-  printJson,
-  fail,
-} = require('@monorepool/agentfirst/output.js')
-const ensureAuth = require('./ensureAuth.js')
-const getInstances = require('@wapiworld/client/getInstances.js').default
+import { inspect } from 'node:util'
+
+import { fail, printJson, withJson } from '@monorepool/agentfirst/output.js'
+import getInstances from '@wapiworld/client/getInstances.js'
+import commander from 'commander'
+
+import ensureAuth from './ensureAuth.js'
 
 function instancesCommand() {
   const command = new commander.Command('instances')
@@ -29,10 +27,16 @@ function instancesCommand() {
         } else {
           console.log(`Found ${instances.length} instance(s):`)
           instances.forEach((instance, index) => {
-            const name = instance.whatsappAccountName || instance.phone || instance._id
+            const name =
+              instance.whatsappAccountName || instance.phone || instance._id
             const status = instance.status ? ` [${instance.status}]` : ''
-            const phone = instance.phone && instance.whatsappAccountName ? ` (${instance.phone})` : ''
-            console.log(`${index + 1}. ${name}${phone}${status} (${instance._id})`)
+            const phone =
+              instance.phone && instance.whatsappAccountName
+                ? ` (${instance.phone})`
+                : ''
+            console.log(
+              `${index + 1}. ${name}${phone}${status} (${instance._id})`,
+            )
           })
         }
       } catch (error) {
@@ -101,7 +105,8 @@ function instancesCommand() {
         const yellow = text => `\x1b[33m${text}\x1b[0m`
 
         console.log()
-        const name = instance.whatsappAccountName || instance.phone || instance._id
+        const name =
+          instance.whatsappAccountName || instance.phone || instance._id
         console.log(bold(name))
         const meta = [instance._id]
         if (instance.status) {
@@ -112,18 +117,40 @@ function instancesCommand() {
         console.log()
 
         const fields = []
-        if (instance.phone) fields.push(`${cyan('phone')}  ${instance.phone}`)
-        if (instance.whatsappAccountName) fields.push(`${cyan('whatsappAccountName')}  ${instance.whatsappAccountName}`)
-        if (instance.status) fields.push(`${cyan('status')}  ${instance.status}`)
-        if (instance.projectId) fields.push(`${cyan('projectId')}  ${instance.projectId}`)
-        if (instance.organizationId) fields.push(`${cyan('organizationId')}  ${instance.organizationId}`)
-        if (instance.webhookUrl) fields.push(`${cyan('webhookUrl')}  ${instance.webhookUrl}`)
-        if (instance.webhookEvents && instance.webhookEvents.length > 0) {
-          fields.push(`${cyan('webhookEvents')}  ${instance.webhookEvents.join(', ')}`)
+        if (instance.phone) {
+          fields.push(`${cyan('phone')}  ${instance.phone}`)
         }
-        if (instance.qrcode) fields.push(`${cyan('qrcode')}  ${instance.qrcode}`)
-        if (instance.creationTime) fields.push(`${cyan('created')}  ${instance.creationTime}`)
-        if (instance.lastEditTime) fields.push(`${cyan('edited')}   ${instance.lastEditTime}`)
+        if (instance.whatsappAccountName) {
+          fields.push(
+            `${cyan('whatsappAccountName')}  ${instance.whatsappAccountName}`,
+          )
+        }
+        if (instance.status) {
+          fields.push(`${cyan('status')}  ${instance.status}`)
+        }
+        if (instance.projectId) {
+          fields.push(`${cyan('projectId')}  ${instance.projectId}`)
+        }
+        if (instance.organizationId) {
+          fields.push(`${cyan('organizationId')}  ${instance.organizationId}`)
+        }
+        if (instance.webhookUrl) {
+          fields.push(`${cyan('webhookUrl')}  ${instance.webhookUrl}`)
+        }
+        if (instance.webhookEvents && instance.webhookEvents.length > 0) {
+          fields.push(
+            `${cyan('webhookEvents')}  ${instance.webhookEvents.join(', ')}`,
+          )
+        }
+        if (instance.qrcode) {
+          fields.push(`${cyan('qrcode')}  ${instance.qrcode}`)
+        }
+        if (instance.creationTime) {
+          fields.push(`${cyan('created')}  ${instance.creationTime}`)
+        }
+        if (instance.lastEditTime) {
+          fields.push(`${cyan('edited')}   ${instance.lastEditTime}`)
+        }
 
         if (fields.length > 0) {
           fields.forEach(line => console.log(line))
@@ -138,4 +165,4 @@ function instancesCommand() {
   return command
 }
 
-module.exports = instancesCommand
+export default instancesCommand

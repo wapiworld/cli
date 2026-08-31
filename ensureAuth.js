@@ -1,11 +1,12 @@
 /* Copyright 2013 - 2026 Waiterio LLC */
-const createEnsureAuth = require('@monorepool/agentfirst/ensureAuth.js')
-const loginWithBrowser = require('@monorepool/agentfirst/loginWithBrowser.js')
-const { isRefreshTokenExpired } = require('@wapiworld/client/refreshToken.js')
-const { setApiKeyForWapiworldClient } = require('@wapiworld/client/apiKey.js')
-const appUrl = require('./appUrl.js')
-const rehydrateSession = require('./rehydrateSession.js')
-const sessionStore = require('./sessionStore.js')
+import createEnsureAuth from '@monorepool/agentfirst/ensureAuth.js'
+import loginWithBrowser from '@monorepool/agentfirst/loginWithBrowser.js'
+import { setApiKeyForWapiworldClient } from '@wapiworld/client/apiKey.js'
+import { isRefreshTokenExpired } from '@wapiworld/client/refreshToken.js'
+
+import appUrl from './appUrl.js'
+import rehydrateSession from './rehydrateSession.js'
+import sessionStore from './sessionStore.js'
 
 // Authenticate the CLI, feeding @wapiworld/client from agentfirst's
 // credential resolution. Precedence (agentfirst resolveCredential.js):
@@ -32,7 +33,7 @@ const resolveAuth = createEnsureAuth({
   appUrl,
 })
 
-module.exports = async function ensureAuth() {
+export default async function ensureAuth() {
   rehydrateSession()
 
   // A session only counts while its refresh token is alive. Drop the tokens

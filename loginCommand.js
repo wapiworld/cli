@@ -1,9 +1,10 @@
 /* Copyright 2013 - 2026 Waiterio LLC */
-const agentfirstLoginCommand = require('@monorepool/agentfirst/loginCommand.js')
-const { setApiKeyForWapiworldClient } = require('@wapiworld/client/apiKey.js')
-const get = require('@wapiworld/client/get.js').default
-const appUrl = require('./appUrl.js')
-const sessionStore = require('./sessionStore.js')
+import agentfirstLoginCommand from '@monorepool/agentfirst/loginCommand.js'
+import { setApiKeyForWapiworldClient } from '@wapiworld/client/apiKey.js'
+import get from '@wapiworld/client/get.js'
+
+import appUrl from './appUrl.js'
+import sessionStore from './sessionStore.js'
 
 // Dual-mode login from the shared factory:
 //
@@ -28,7 +29,7 @@ async function verifyApiKey() {
   return `Logged in with an API key — ${projects.length} project(s) visible.`
 }
 
-module.exports = function loginCommand() {
+export default function loginCommand() {
   return agentfirstLoginCommand({
     binaryName: 'wapiworld',
     appUrl,

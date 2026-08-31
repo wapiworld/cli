@@ -1,14 +1,12 @@
 /* Copyright 2013 - 2026 Waiterio LLC */
-const commander = require('commander')
-const inquirer = require('inquirer')
-const {
-  withJson,
-  printJson,
-  fail,
-} = require('@monorepool/agentfirst/output.js')
-const ensureAuth = require('./ensureAuth.js')
-const getConfig = require('./getConfig.js')
-const sendMessage = require('@wapiworld/client/sendMessage.js').default
+
+import { fail, printJson, withJson } from '@monorepool/agentfirst/output.js'
+import sendMessage from '@wapiworld/client/sendMessage.js'
+import commander from 'commander'
+import inquirer from 'inquirer'
+
+import ensureAuth from './ensureAuth.js'
+import getConfig from './getConfig.js'
 
 function isInteractive() {
   return Boolean(process.stdin.isTTY && process.stdout.isTTY)
@@ -50,7 +48,8 @@ function sendCommand() {
           },
         ])
 
-        const instanceId = options.instanceId || config?.instanceId || answers.instanceId
+        const instanceId =
+          options.instanceId || config?.instanceId || answers.instanceId
         const chatId = options.chatId || answers.chatId
         const content = options.content || answers.content
 
@@ -107,4 +106,4 @@ function sendCommand() {
   return command
 }
 
-module.exports = sendCommand
+export default sendCommand

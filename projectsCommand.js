@@ -1,13 +1,11 @@
 /* Copyright 2013 - 2026 Waiterio LLC */
-const { inspect } = require('node:util')
-const commander = require('commander')
-const {
-  withJson,
-  printJson,
-  fail,
-} = require('@monorepool/agentfirst/output.js')
-const ensureAuth = require('./ensureAuth.js')
-const get = require('@wapiworld/client/get.js').default
+import { inspect } from 'node:util'
+
+import { fail, printJson, withJson } from '@monorepool/agentfirst/output.js'
+import get from '@wapiworld/client/get.js'
+import commander from 'commander'
+
+import ensureAuth from './ensureAuth.js'
 
 function projectsCommand() {
   const command = new commander.Command('projects')
@@ -101,12 +99,28 @@ function projectsCommand() {
         console.log()
 
         const fields = []
-        if (project.organizationId) fields.push(`${cyan('organizationId')}  ${project.organizationId}`)
-        if (project.countryCode) fields.push(`${cyan('countryCode')}  ${project.countryCode}`)
-        if (project.firstDayOfTheWeek) fields.push(`${cyan('firstDayOfTheWeek')}  ${project.firstDayOfTheWeek}`)
-        if (project.appointmentDuration != null) fields.push(`${cyan('appointmentDuration')}  ${project.appointmentDuration}`)
-        if (project.creationTime) fields.push(`${cyan('created')}  ${project.creationTime}`)
-        if (project.lastEditTime) fields.push(`${cyan('edited')}   ${project.lastEditTime}`)
+        if (project.organizationId) {
+          fields.push(`${cyan('organizationId')}  ${project.organizationId}`)
+        }
+        if (project.countryCode) {
+          fields.push(`${cyan('countryCode')}  ${project.countryCode}`)
+        }
+        if (project.firstDayOfTheWeek) {
+          fields.push(
+            `${cyan('firstDayOfTheWeek')}  ${project.firstDayOfTheWeek}`,
+          )
+        }
+        if (project.appointmentDuration != null) {
+          fields.push(
+            `${cyan('appointmentDuration')}  ${project.appointmentDuration}`,
+          )
+        }
+        if (project.creationTime) {
+          fields.push(`${cyan('created')}  ${project.creationTime}`)
+        }
+        if (project.lastEditTime) {
+          fields.push(`${cyan('edited')}   ${project.lastEditTime}`)
+        }
 
         if (fields.length > 0) {
           fields.forEach(line => console.log(line))
@@ -121,4 +135,4 @@ function projectsCommand() {
   return command
 }
 
-module.exports = projectsCommand
+export default projectsCommand

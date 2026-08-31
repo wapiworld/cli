@@ -1,13 +1,11 @@
 /* Copyright 2013 - 2026 Waiterio LLC */
-const { inspect } = require('node:util')
-const commander = require('commander')
-const {
-  withJson,
-  printJson,
-  fail,
-} = require('@monorepool/agentfirst/output.js')
-const ensureAuth = require('./ensureAuth.js')
-const get = require('@wapiworld/client/get.js').default
+import { inspect } from 'node:util'
+
+import { fail, printJson, withJson } from '@monorepool/agentfirst/output.js'
+import get from '@wapiworld/client/get.js'
+import commander from 'commander'
+
+import ensureAuth from './ensureAuth.js'
 
 function keysCommand() {
   const command = new commander.Command('keys')
@@ -100,12 +98,24 @@ function keysCommand() {
         console.log()
 
         const fields = []
-        if (key.organizationId) fields.push(`${cyan('organizationId')}  ${key.organizationId}`)
-        if (key.projectId) fields.push(`${cyan('projectId')}  ${key.projectId}`)
-        if (key.secret) fields.push(`${cyan('secret')}  ${key.secret}`)
-        if (key.demo != null) fields.push(`${cyan('demo')}  ${key.demo}`)
-        if (key.creationTime) fields.push(`${cyan('created')}  ${key.creationTime}`)
-        if (key.lastEditTime) fields.push(`${cyan('edited')}   ${key.lastEditTime}`)
+        if (key.organizationId) {
+          fields.push(`${cyan('organizationId')}  ${key.organizationId}`)
+        }
+        if (key.projectId) {
+          fields.push(`${cyan('projectId')}  ${key.projectId}`)
+        }
+        if (key.secret) {
+          fields.push(`${cyan('secret')}  ${key.secret}`)
+        }
+        if (key.demo != null) {
+          fields.push(`${cyan('demo')}  ${key.demo}`)
+        }
+        if (key.creationTime) {
+          fields.push(`${cyan('created')}  ${key.creationTime}`)
+        }
+        if (key.lastEditTime) {
+          fields.push(`${cyan('edited')}   ${key.lastEditTime}`)
+        }
 
         if (fields.length > 0) {
           fields.forEach(line => console.log(line))
@@ -120,4 +130,4 @@ function keysCommand() {
   return command
 }
 
-module.exports = keysCommand
+export default keysCommand

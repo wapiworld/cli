@@ -1,8 +1,9 @@
 /* Copyright 2013 - 2026 Waiterio LLC */
-const agentfirstSignupCommand = require('@monorepool/agentfirst/signupCommand.js')
-const appUrl = require('./appUrl.js')
-const getApiUrl = require('./getApiUrl.js')
-const sessionStore = require('./sessionStore.js')
+import agentfirstSignupCommand from '@monorepool/agentfirst/signupCommand.js'
+
+import appUrl from './appUrl.js'
+import getApiUrl from './getApiUrl.js'
+import sessionStore from './sessionStore.js'
 
 // The step that used to need a person. `login` assumes the account exists;
 // an agent pointed at wapiworld.com for the first time has no account to log
@@ -22,4 +23,4 @@ function signupCommand() {
   })
 }
 
-module.exports = signupCommand
+export default signupCommand
