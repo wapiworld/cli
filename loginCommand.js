@@ -4,12 +4,19 @@ import { setApiKeyForWapiworldClient } from '@wapiworld/client/apiKey.js'
 import get from '@wapiworld/client/get.js'
 
 import appUrl from './appUrl.js'
+import brand from './brand.js'
+import getApiUrl from './getApiUrl.js'
+import packageJson from './package.json' with { type: 'json' }
 import sessionStore from './sessionStore.js'
 
-// Dual-mode login from the shared factory:
+// Login from the shared factory:
 //
-//   wapiworld login             chooser on a TTY (browser or API key)
-//   wapiworld login --browser   app.wapiworld.com callback flow (as before)
+//   wapiworld login             chooser on a TTY (browser, another device or
+//                               API key)
+//   wapiworld login --browser   app.wapiworld.com callback flow (as before),
+//                               which can also be finished from another device
+//   wapiworld login --device    approve a one-time code on app.wapiworld.com/cli
+//                               from a phone or another computer (QR code)
 //   wapiworld login --with-key  masked prompt; the secret is stored in
 //                               ~/.wapiworld/ and verified before keeping it
 //
@@ -31,8 +38,11 @@ async function verifyApiKey() {
 
 export default function loginCommand() {
   return agentfirstLoginCommand({
+    ...brand,
     binaryName: 'wapiworld',
     appUrl,
+    getApiUrl,
+    version: packageJson.version,
     session: sessionStore,
     envKeyName: 'WAPIWORLD_API_KEY',
     verify: verifyApiKey,

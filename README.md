@@ -45,8 +45,18 @@ wapiworld signup --email founder@example.com --json
 - **Browser** (`wapiworld login --browser`) — starts a temporary localhost
   server, opens your browser to app.wapiworld.com, and receives the session
   tokens on the redirect back. If the browser does not open, visit the
-  printed URL by hand; the attempt times out after 5 minutes. Tokens are
-  refreshed automatically when they expire.
+  printed URL by hand; the attempt times out after 5 minutes. The same screen
+  shows a one-time code too, so the login can also be approved from another
+  device. Tokens are refreshed automatically when they expire.
+- **Another device** (`wapiworld login --device`) — for a terminal whose
+  browser you cannot use: a remote desktop without copy and paste, an SSH
+  session, a server. It prints a link, a QR code and a one-time code such as
+  `WDJB-MJHT`. Scan the QR code with your phone, or open app.wapiworld.com/cli
+  on any device where you are signed in to Wapiworld and type the code; check
+  that the code matches the terminal and approve. The terminal logs itself in
+  within a couple of seconds. Nothing is typed or pasted on the remote
+  machine. The code works once and expires after ten minutes, and the session
+  only ever travels encrypted to the terminal that asked for it.
 - **API key** (`wapiworld login --with-key`) — prompts (masked) for an API
   key secret, verifies it against the API, and stores it. The secret is
   never accepted as a command-line argument.
@@ -61,7 +71,8 @@ so an exported backend key never hijacks an interactive login. Log out first
 
 Without a terminal, a command that has no stored credential and no
 `WAPIWORLD_API_KEY` fails immediately with exit code 1 and instructions on
-stderr — it never opens a browser or waits on a prompt. Key-authenticated
+stderr — it never opens a browser or waits on a prompt
+(`wapiworld login --device` still works there). Key-authenticated
 callers can read projects, instances, and recorded messages, and send;
 `wapiworld keys …` management requires a browser session.
 
@@ -83,8 +94,9 @@ arguments) as JSON; `wapiworld schema messages list` prints one subtree.
 
 ```bash
 wapiworld signup --email <email>  # create an account and log in
-wapiworld login                   # choose browser or API key interactively
+wapiworld login                   # choose browser, another device or API key interactively
 wapiworld login --browser         # browser login
+wapiworld login --device          # approve the login from a phone or another computer
 wapiworld login --with-key        # masked prompt for an API key secret
 wapiworld logout                  # clear the stored session and any stored key
 ```

@@ -1,10 +1,13 @@
 {
   "name": "wapiworld",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "private": false,
   "description": "wapiworld cli to manage instances and more",
   "license": "Apache-2.0",
-  "repository": "github:wapiworld/cli",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wapiworld/cli.git"
+  },
   "homepage": "https://app.wapiworld.com/developers",
   "author": "Wapiworld",
   "type": "module",
@@ -17,7 +20,7 @@
   },
   "main": "./dist/index.js",
   "bin": {
-    "wapiworld": "./bin/wapiworld.js"
+    "wapiworld": "bin/wapiworld.js"
   },
   "engines": {
     "node": ">=18.0.0"

@@ -5,6 +5,9 @@ import { setApiKeyForWapiworldClient } from '@wapiworld/client/apiKey.js'
 import { isRefreshTokenExpired } from '@wapiworld/client/refreshToken.js'
 
 import appUrl from './appUrl.js'
+import brand from './brand.js'
+import getApiUrl from './getApiUrl.js'
+import packageJson from './package.json' with { type: 'json' }
 import rehydrateSession from './rehydrateSession.js'
 import sessionStore from './sessionStore.js'
 
@@ -31,6 +34,7 @@ const resolveAuth = createEnsureAuth({
   envKeyName: 'WAPIWORLD_API_KEY',
   binaryName: 'wapiworld',
   appUrl,
+  getApiUrl,
 })
 
 export default async function ensureAuth() {
@@ -50,8 +54,17 @@ export default async function ensureAuth() {
   if (resolved.mode === 'key') {
     setApiKeyForWapiworldClient(resolved.credential)
   } else if (!resolved.mode) {
-    // Interactive terminal, nothing stored: the historical auto-login.
-    await loginWithBrowser({ appUrl, session: sessionStore })
+    // Interactive terminal, nothing stored: the historical auto-login. It also
+    // offers a one-time code, so a terminal on a remote desktop can be logged
+    // in from a phone.
+    await loginWithBrowser({
+      ...brand,
+      appUrl,
+      getApiUrl,
+      binaryName: 'wapiworld',
+      version: packageJson.version,
+      session: sessionStore,
+    })
     rehydrateSession()
   }
 }
